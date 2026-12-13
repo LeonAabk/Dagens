@@ -10,8 +10,8 @@ export const games = [
   {
     id: 'russillion',
     name: 'Russillion',
-    about: 'Dagens russespill.',
-    url: null,
+    about: 'Quiz om russebussnavn. Alle får de samme sju spørsmålene i dagens runde.',
+    url: 'https://russillion.no/',
   },
   {
     id: 'wordle',
