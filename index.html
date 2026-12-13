@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dagens – alle dagens spill på ett sted | Aabakstudio</title>
+  <meta name="description" content="Krillion, Wordle, Russillion og flere daglige spill samlet på ett sted. Huk av det du har spilt i dag.">
+  <meta name="theme-color" content="#F7F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C0D10" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="https://aabakstudio.com/">Aabakstudio</a>
+      <h1>Dagens</h1>
+      <p class="date" id="date"></p>
+      <div class="status" aria-live="polite">
+        <p id="count"></p>
+        <div class="bar" aria-hidden="true"><span id="bar-fill"></span></div>
+      </div>
+    </header>
+
+    <main>
+      <div class="list-head">
+        <h2>Spill</h2>
+        <button type="button" class="text-btn" id="edit" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+          <span>Tilpass</span>
+        </button>
+      </div>
+      <p class="edit-hint" id="edit-hint" hidden>Skjul spill du ikke spiller. Valget lagres på denne enheten.</p>
+      <ol class="games" id="games"></ol>
+      <p class="empty" id="empty" hidden>Du har skjult alle spillene. Trykk <strong>Tilpass</strong> for å vise dem igjen.</p>
+    </main>
+
+    <footer class="foot">
+      <p>Hakene nullstilles ved midnatt og lagres bare i nettleseren din. Spillene åpnes på sine egne sider.</p>
+      <p><a href="https://aabakstudio.com/">Laget av Aabakstudio</a></p>
+    </footer>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
