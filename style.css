@@ -82,6 +82,14 @@ h2 { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: upperc
 .edit-hint { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
 
 .games { list-style: none; margin: 0; padding: 0; }
+.group { margin-top: 18px; }
+.group-title {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin: 0; padding: 14px 0 10px;
+  border-bottom: 1px solid var(--ink);
+  font: 700 22px/1.2 var(--display); letter-spacing: -.02em;
+}
+.group-count { font: 500 13px var(--mono); color: var(--muted); letter-spacing: 0; }
 .game {
   display: grid;
   grid-template-columns: 34px 1fr auto;
@@ -92,7 +100,7 @@ h2 { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: upperc
 }
 .num { font: 500 13px var(--mono); color: var(--muted); align-self: start; padding-top: 3px; }
 .info { min-width: 0; }
-.info h3 { font: 700 19px/1.25 var(--display); letter-spacing: -.01em; margin: 0; }
+.info h4 { font: 700 19px/1.25 var(--display); letter-spacing: -.01em; margin: 0; }
 .info p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
 .actions { display: flex; align-items: center; gap: 8px; }
 
@@ -119,8 +127,8 @@ h2 { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: upperc
 .tick:hover { border-color: var(--muted); color: var(--muted); }
 .tick[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
-.is-done .info h3, .is-done .info p, .is-done .num { color: var(--muted); }
-.is-done .info h3 { text-decoration: line-through; text-decoration-thickness: 1px; }
+.is-done .info h4, .is-done .info p, .is-done .num { color: var(--muted); }
+.is-done .info h4 { text-decoration: line-through; text-decoration-thickness: 1px; }
 .is-done .play { border-color: var(--line); background: transparent; }
 
 .vis {

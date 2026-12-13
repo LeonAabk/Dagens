@@ -10,3 +10,9 @@ test('spill har unike id-er og gyldige felt', () => {
     assert.ok(g.url === null || g.url.startsWith('https://'), g.id);
   }
 });
+
+import { groups } from '../games.js';
+
+test('alle spill hører til en kjent gruppe', () => {
+  for (const g of games) assert.ok(groups.includes(g.group), g.id);
+});

@@ -43,3 +43,9 @@ export function progress(games, state) {
     total: visible.length,
   };
 }
+
+export function grouped(games, groups, isVisible) {
+  return groups
+    .map(group => ({ group, games: games.filter(g => g.group === group && isVisible(g)) }))
+    .filter(r => r.games.length > 0);
+}

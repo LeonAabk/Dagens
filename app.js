@@ -1,5 +1,5 @@
-import { games } from './games.js';
-import { todayKey, loadState, saveState, toggle, progress } from './state.js';
+import { games, groups } from './games.js';
+import { todayKey, loadState, saveState, toggle, progress, grouped } from './state.js';
 
 const store = (() => {
   try { return window.localStorage; } catch { return null; }
@@ -21,7 +21,6 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&
 function row(g, i) {
   const done = state.done.includes(g.id);
   const hidden = state.hidden.includes(g.id);
-  if (hidden && !editing) return '';
   const num = String(i + 1).padStart(2, '0');
   const play = g.url
     ? `<a class="play" href="${esc(g.url)}" target="_blank" rel="noopener">Spill ${icon.out}<span class="sr"> ${esc(g.name)} (åpnes i ny fane)</span></a>`
@@ -36,7 +35,7 @@ function row(g, i) {
        </button>`;
   return `<li class="game${done && !editing ? ' is-done' : ''}${hidden ? ' is-hidden' : ''}">
     <span class="num">${num}</span>
-    <div class="info"><h3>${esc(g.name)}</h3><p>${esc(g.about)}</p></div>
+    <div class="info"><h4>${esc(g.name)}</h4><p>${esc(g.about)}</p></div>
     <div class="actions">${action}</div>
   </li>`;
 }
@@ -54,7 +53,17 @@ function render() {
       : `<strong>${p.done} av ${p.total}</strong> gjort i dag`;
   $('bar-fill').style.width = p.total ? `${(p.done / p.total) * 100}%` : '0';
 
-  $('games').innerHTML = games.map(row).join('');
+  let n = 0;
+  const visible = g => editing || !state.hidden.includes(g.id);
+  $('games').innerHTML = grouped(games, groups, visible).map(({ group, games: list }) => {
+    const shown = list.filter(g => !state.hidden.includes(g.id));
+    const done = shown.filter(g => state.done.includes(g.id)).length;
+    const tally = editing ? '' : `<span class="group-count">${done}/${shown.length}</span>`;
+    return `<section class="group">
+      <h3 class="group-title"><span>${esc(group)}</span>${tally}</h3>
+      <ol class="games">${list.map(g => row(g, n++)).join('')}</ol>
+    </section>`;
+  }).join('');
   $('empty').hidden = editing || p.total > 0;
   $('edit-hint').hidden = !editing;
   $('edit').setAttribute('aria-pressed', String(editing));

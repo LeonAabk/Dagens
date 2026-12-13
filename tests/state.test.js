@@ -59,3 +59,11 @@ test('progress teller bare synlige spill', () => {
   assert.deepEqual(progress(games, { done: ['a', 'c'], hidden: ['c'] }), { done: 1, total: 2 });
   assert.deepEqual(progress(games, { done: [], hidden: ['a', 'b', 'c'] }), { done: 0, total: 0 });
 });
+
+import { grouped } from '../state.js';
+
+test('grouped følger gruppe-rekkefølgen og dropper tomme grupper', () => {
+  const games = [{ id: 'a', group: 'Y' }, { id: 'b', group: 'X' }, { id: 'c', group: 'Y' }];
+  const res = grouped(games, ['X', 'Y', 'Z'], g => g.id !== 'b');
+  assert.deepEqual(res.map(r => [r.group, r.games.map(g => g.id)]), [['Y', ['a', 'c']]]);
+});
